@@ -1569,8 +1569,8 @@ class ServerRequestTest extends TestCase
         try {
             $request->allowMethod(['POST', 'DELETE']);
             $this->fail('An expected exception has not been raised.');
-        } catch (MethodNotAllowedException $e) {
-            $this->assertEquals(['Allow' => 'POST, DELETE'], $e->getHeaders());
+        } catch (MethodNotAllowedException $methodNotAllowedException) {
+            $this->assertEquals(['Allow' => 'POST, DELETE'], $methodNotAllowedException->getHeaders());
         }
 
         $this->expectException(MethodNotAllowedException::class);
