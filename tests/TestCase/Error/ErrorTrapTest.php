@@ -113,7 +113,7 @@ class ErrorTrapTest extends TestCase
     }
 
     #[DataProvider('logLevelProvider')]
-    public function testHandleErrorLoggingLevel($level, $logLevel): void
+    public function testHandleErrorLoggingLevel(int $level, string $logLevel): void
     {
         Log::setConfig('test_error', [
             'className' => 'Array',

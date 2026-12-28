@@ -402,7 +402,7 @@ class ExceptionTrapTest extends TestCase
     }
 
     #[DataProvider('initialMemoryProvider')]
-    public function testIncreaseMemoryLimit($initial): void
+    public function testIncreaseMemoryLimit(string $initial): void
     {
         ini_set('memory_limit', $initial);
         $this->assertEquals($initial, ini_get('memory_limit'));

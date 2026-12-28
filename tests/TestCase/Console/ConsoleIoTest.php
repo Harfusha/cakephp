@@ -101,7 +101,7 @@ class ConsoleIoTest extends TestCase
      * @param array|string $choices
      */
     #[DataProvider('choiceProvider')]
-    public function testAskChoices($choices): void
+    public function testAskChoices(string|array $choices): void
     {
         $this->in->shouldReceive('read')->andReturn('y')->once();
 
@@ -115,7 +115,7 @@ class ConsoleIoTest extends TestCase
      * @param array|string $choices
      */
     #[DataProvider('choiceProvider')]
-    public function testAskChoicesInsensitive($choices): void
+    public function testAskChoicesInsensitive(string|array $choices): void
     {
         $this->in->shouldReceive('read')->andReturn('Y')->once();
 

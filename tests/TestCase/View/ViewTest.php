@@ -1357,7 +1357,7 @@ class ViewTest extends TestCase
      * @param mixed $value Value
      */
     #[DataProvider('blockValueProvider')]
-    public function testBlockAppend(string $value): void
+    public function testBlockAppend(string|float|TestObjectWithToString $value): void
     {
         $this->View->assign('testBlock', 'Block');
         $this->View->append('testBlock', $value);
@@ -1386,7 +1386,7 @@ class ViewTest extends TestCase
      * @param mixed $value Value
      */
     #[DataProvider('blockValueProvider')]
-    public function testBlockPrepend(string $value): void
+    public function testBlockPrepend(string|float|TestObjectWithToString $value): void
     {
         $this->View->assign('test', 'Block');
         $result = $this->View->prepend('test', $value);

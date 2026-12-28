@@ -103,7 +103,7 @@ class SqlserverTest extends TestCase
      * @param string $dnsString
      */
     #[DataProvider('dnsStringDataProvider')]
-    public function testDnsString($constructorArgs, $dnsString): void
+    public function testDnsString(array $constructorArgs, string $dnsString): void
     {
         $driver = $this->getMockBuilder(Sqlserver::class)
             ->onlyMethods(['createPdo'])

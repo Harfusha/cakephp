@@ -51,7 +51,7 @@ class PhpErrorTest extends TestCase
     }
 
     #[DataProvider('errorCodeProvider')]
-    public function testMappings($phpCode, $label, $logLevel): void
+    public function testMappings(int $phpCode, string $label, int $logLevel): void
     {
         $error = new PhpError($phpCode, 'something bad');
         $this->assertEquals($phpCode, $error->getCode());
