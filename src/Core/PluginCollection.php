@@ -106,10 +106,10 @@ class PluginCollection implements Iterator, Countable
             $onlyCli = $options['onlyCli'] ?? false;
             $optional = $options['optional'] ?? false;
 
-            if (
-                ($onlyDebug && $notDebug)
-                || ($onlyCli && $notCli)
-            ) {
+            if ($onlyDebug && $notDebug) {
+                continue;
+            }
+            if ($onlyCli && $notCli) {
                 continue;
             }
 
