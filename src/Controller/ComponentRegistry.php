@@ -71,7 +71,7 @@ class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterfa
      */
     public function __construct(?Controller $controller = null, ?ContainerInterface $container = null)
     {
-        if ($controller !== null) {
+        if ($controller instanceof Controller) {
             $this->setController($controller);
         }
         $this->container = $container;
@@ -98,7 +98,7 @@ class ComponentRegistry extends ObjectRegistry implements EventDispatcherInterfa
      */
     public function getController(): Controller
     {
-        if ($this->_Controller === null) {
+        if (!$this->_Controller instanceof Controller) {
             throw new RuntimeException('Controller must be set first.');
         }
 

@@ -370,7 +370,7 @@ class Connection implements ConnectionInterface
      */
     public function getSchemaCollection(): SchemaCollectionInterface
     {
-        if ($this->_schemaCollection !== null) {
+        if ($this->_schemaCollection instanceof SchemaCollectionInterface) {
             return $this->_schemaCollection;
         }
 
@@ -464,7 +464,7 @@ class Connection implements ConnectionInterface
         if ($this->_transactionLevel === 0) {
             if ($this->wasNestedTransactionRolledback()) {
                 $e = $this->nestedTransactionRollbackException;
-                assert($e !== null);
+                assert($e instanceof NestedTransactionRollbackException);
                 $this->nestedTransactionRollbackException = null;
                 throw $e;
             }
@@ -754,7 +754,7 @@ class Connection implements ConnectionInterface
      */
     public function getCacher(): CacheInterface
     {
-        if ($this->cacher !== null) {
+        if ($this->cacher instanceof CacheInterface) {
             return $this->cacher;
         }
 
