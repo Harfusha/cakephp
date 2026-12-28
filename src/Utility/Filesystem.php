@@ -87,11 +87,7 @@ class Filesystem
         $dirFilter = new RecursiveCallbackFilterIterator(
             $directory,
             function (SplFileInfo $current) {
-                if (str_starts_with($current->getFilename(), '.') && $current->isDir()) {
-                    return false;
-                }
-
-                return true;
+                return !(str_starts_with($current->getFilename(), '.') && $current->isDir());
             },
         );
 

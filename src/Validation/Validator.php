@@ -3149,15 +3149,9 @@ class Validator implements ArrayAccess, IteratorAggregate, Countable
             }
         }
 
-        if (
-            ($flags & self::EMPTY_FILE)
-            && $data instanceof UploadedFileInterface
-            && $data->getError() === UPLOAD_ERR_NO_FILE
-        ) {
-            return true;
-        }
-
-        return false;
+        return ($flags & self::EMPTY_FILE)
+        && $data instanceof UploadedFileInterface
+        && $data->getError() === UPLOAD_ERR_NO_FILE;
     }
 
     /**

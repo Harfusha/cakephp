@@ -535,17 +535,7 @@ trait EntityTrait
     public function isEmpty(string $field): bool
     {
         $value = $this->get($field);
-        if (
-            $value === null ||
-            (
-                $value === [] ||
-                $value === ''
-            )
-        ) {
-            return true;
-        }
-
-        return false;
+        return $value === null || $value === [] || $value === '';
     }
 
     /**

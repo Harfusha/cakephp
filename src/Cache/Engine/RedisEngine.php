@@ -402,11 +402,7 @@ class RedisEngine extends CacheEngine
         $key = $this->_key($key);
         $value = $this->serialize($value);
 
-        if ($this->_Redis->set($key, $value, ['nx', 'ex' => $duration])) {
-            return true;
-        }
-
-        return false;
+        return (bool)$this->_Redis->set($key, $value, ['nx', 'ex' => $duration]);
     }
 
     /**
